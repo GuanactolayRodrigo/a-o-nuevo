@@ -1,11 +1,50 @@
-<!DOCTYPE html>
-<html lang="es">
+<!doctype html>
+<html lang="es-AR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110d12">
+  <title>Fiesta de Año Nuevo 2027</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.js" defer></script>
+  <script src="invitacion.js" defer></script>
 </head>
 <body>
-
+  <section id="envelope" class="envelope-screen" aria-label="Invitación cerrada" hidden>
+    <button id="open-invitation" class="envelope-button" type="button">
+      <span class="envelope-art" aria-hidden="true"><span class="envelope-seal">✦</span></span>
+      <span class="cta">Abrir invitación</span>
+    </button>
+  </section>
+  <header class="hero">
+    <div id="fireworks" class="fireworks" aria-hidden="true"></div>
+    <button id="fireworks-toggle" class="fireworks-toggle" type="button" hidden>Pausar fuegos</button>
+    <button id="music" class="music" type="button" aria-pressed="false" hidden>♫ Música</button>
+    <audio id="soundtrack" loop preload="auto"></audio>
+    <p class="eyebrow">31 de diciembre · Casa de papá</p>
+    <h1 id="invitation-title" tabindex="-1">Fiesta de<br>Año Nuevo <em>2027</em></h1>
+    <p>Brindemos juntos y recibamos el año en familia y bendecidos.</p>
+    <a class="cta" href="#confirmar">Confirmar asistencia <span aria-hidden="true">↓</span></a>
+  </header>
+  <main>
+    <section id="confirmar" aria-labelledby="rsvp-title">
+      <div class="wheel-wrap" aria-hidden="true"><div id="wheel-fireworks" class="fireworks" aria-hidden="true"></div><div class="wheel" id="wheel"></div></div>
+      <div class="details">
+        <p class="eyebrow">Confirmá hasta el 30 de diciembre</p>
+        <h2 id="rsvp-title">¿Venís a festejar?</h2>
+        <p>Si venís, girá la ruleta y traé algo para comer del color que te toque.</p>
+        <form id="rsvp">
+          <label for="guest">Tu nombre</label>
+          <input id="guest" name="nombre" autocomplete="name" required maxlength="80" placeholder="Nombre y apellido">
+          <div class="actions">
+            <button class="cta" type="submit" value="si">Sí, girar la ruleta</button>
+            <button class="secondary" type="submit" value="no">No puedo ir</button>
+          </div>
+        </form>
+        <p id="feedback" role="status" aria-live="polite"></p>
+        <p id="result" class="result" hidden><span id="swatch" aria-hidden="true"></span><strong id="color"></strong></p>
+      </div>
+    </section>
+  </main>
 </body>
 </html>
